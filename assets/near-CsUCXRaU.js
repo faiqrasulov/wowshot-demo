@@ -1,1 +1,0 @@
-import{r as e}from"./index-DrUpZNsq.js";function i(r="500px"){const t=e.useRef(null),[o,n]=e.useState(!1);return e.useEffect(()=>{if(typeof IntersectionObserver>"u")return n(!0);const s=new IntersectionObserver(u=>u.some(c=>c.isIntersecting)&&n(!0),{rootMargin:r});return s.observe(t.current),()=>s.disconnect()},[r]),[t,o]}export{i as u};
