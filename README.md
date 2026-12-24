@@ -6,6 +6,6 @@ WowShot turns a seller's product photo into store pictures: a clean cut-out, a w
 
 - The demo runs entirely in your browser. Nothing is uploaded, nothing is paid and no AI is used.
 - The eight example products, their brands, names and numbers are invented, and their pictures were made on a computer.
-- "AI pictures" in the demo are simple drawings that stand for real ones.
+- "AI pictures" ordered in the demo are simple drawings that stand for real ones. The four AI photos on the start page are real: a paid image model made them from the photos of our invented products.
 
 This repository holds only the built website.
