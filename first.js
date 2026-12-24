@@ -3,10 +3,11 @@
 // which draw over it. Not in development (no stylesheet yet), not for somebody who is signed in.
 // src/test/first.test.ts keeps the words and the colours the same as the program's.
 (function () {
+  // the last one is said where no AI looks at the photo (the public page, index.html)
   var words = {
-    az: ['Bir foto.', 'Bütün şəkillər.', 'Məhsulu telefonla çəkin. Marketpleys və Instagram üçün şəkilləri biz hazırlayaq.', 'Məhsulun fotosunu seçin', 'Fotonuz'],
-    en: ['One photo.', 'Every picture.', 'Photograph your product. We make the pictures for marketplaces and Instagram.', 'Choose a product photo', 'Your photo'],
-    ru: ['Одно фото.', 'Все карточки.', 'Снимите товар на телефон. Карточки для маркетплейса и Instagram сделаем мы.', 'Выбрать фото товара', 'Ваше фото'],
+    az: ['Bir foto.', 'Bütün şəkillər.', 'Məhsulu çəkin, AI onu tanıyır. Marketpleys və Instagram üçün şəkilləri biz hazırlayaq.', 'Məhsulun fotosunu seçin', 'Fotonuz', 'Məhsulu telefonla çəkin. Marketpleys və Instagram üçün şəkilləri biz hazırlayaq.'],
+    en: ['One photo.', 'Every picture.', 'Photograph it, AI names it. We make the pictures for marketplaces and Instagram.', 'Choose a product photo', 'Your photo', 'Photograph your product. We make the pictures for marketplaces and Instagram.'],
+    ru: ['Одно фото.', 'Все карточки.', 'Снимите товар, ИИ узнает его. Сделаем карточки для маркетплейса и Instagram.', 'Выбрать фото товара', 'Ваше фото', 'Снимите товар на телефон. Карточки для маркетплейса и Instagram сделаем мы.'],
   };
   var lang = null;
   var inside = null;
@@ -20,6 +21,8 @@
   }
   if (inside || !document.querySelector('link[rel="stylesheet"]') || !/\/(signin)?$/.test(location.pathname)) return;
   var w = words[lang] || words.az;
+  var me = document.currentScript;
+  var what = me && me.getAttribute('data-ai') === '0' ? w[5] : w[2];
   document.documentElement.lang = words[lang] ? lang : 'az';
   // somebody who said what he sells sees that product: the program knows which. For everybody else it is the coffee
   var pic = [];
@@ -41,7 +44,7 @@
     '<svg class="logo__w" viewBox="0.6 3.2 30.8 26" fill="none" aria-hidden="true"><path d="M3.6 7.4 10 26.2 16 17.4 22 26.2 28.4 7.4" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="7.4" r="4.2"/></svg>' +
     '<span class="logo__word">owShot</span></span></header>' +
     '<div class="start__words"><h1 class="title"><span class="title__lead">' + w[0] + '</span> <span class="title__main">' + w[1] + '</span></h1>' +
-    '<p class="start__what">' + w[2] + '</p><span class="start__ai" style="visibility:hidden">AI</span></div>' +
+    '<p class="start__what">' + what + '</p><span class="start__ai" style="visibility:hidden">AI</span></div>' +
     '<div class="start__act"><div class="start__press"><button type="button" class="btn btn--primary start__go"><span><b>' + w[3] + '</b><small class="start__sure" style="visibility:hidden">0</small></span></button></div></div></section></div>';
   // a tap from this time counts: SignIn.tsx opens the photos as soon as it is here
   document.querySelector('.start__go').addEventListener('click', function () {
